@@ -19,9 +19,9 @@ docs/                    Architecture, traceability, and AI work log
 
 Requirements: Docker Desktop with Compose. The backend runs in a container, so a local Java or Maven installation is not needed.
 
-1. Copy `deploy/.env.example` to `deploy/.env` (the example values are for local development only).
+1. Copy `deploy/.env.example` to `deploy/.env` (the example values are for local development only). Set a private `ADMIN_USERNAME` and `ADMIN_PASSWORD` there before the first launch to create the initial administrator; the password is hashed and is never written to the repository.
 2. From the repository root run `docker compose --env-file deploy/.env -f deploy/docker-compose.yml up --build`.
-3. Open <http://localhost:8080/api/health>. PostgreSQL is available on `localhost:5432` for local tools.
+3. The API listens on `http://localhost:8080`. Routes require a bearer access token except login and refresh. See [docs/api.md](docs/api.md) for the current authentication endpoints. PostgreSQL is available on `localhost:5432` for local tools.
 
 Stop the services with `docker compose --env-file deploy/.env -f deploy/docker-compose.yml down`. Add `-v` only when you intentionally want to erase the local database volume.
 
@@ -31,4 +31,4 @@ The backend is built with Maven. Run its checks in a Maven environment with `mvn
 
 ## Architecture and scope
 
-See [docs/requirements.md](docs/requirements.md) for acceptance criteria, [docs/architecture.md](docs/architecture.md) for diagrams and design, [docs/traceability.md](docs/traceability.md) for the requirements map, and [docs/decisions](docs/decisions) for architecture decisions. The planned stack is Java 21, Spring Boot 3, PostgreSQL, Flyway, React/TypeScript, and Docker Compose.
+See [docs/requirements.md](docs/requirements.md) for acceptance criteria, [docs/architecture.md](docs/architecture.md) for diagrams and design, [docs/api.md](docs/api.md) for the API, [docs/traceability.md](docs/traceability.md) for the requirements map, and [docs/decisions](docs/decisions) for architecture decisions. The planned stack is Java 21, Spring Boot 3, PostgreSQL, Flyway, React/TypeScript, and Docker Compose.

@@ -4,9 +4,9 @@ This matrix links each preliminary requirement to its module, acceptance evidenc
 
 | ID | Component | Feature / acceptance evidence | Planned verification case | Evaluation status |
 |---|---|---|---|---|
-| FR-01 | auth | Login/logout; only a password hash persisted | AUTH-01 valid login; AUTH-02 bad password; inspect stored hash | Not implemented |
-| FR-02 | auth | ADMIN and MANAGER permissions enforced by API | AUTH-03 unauthenticated request rejected; AUTH-04 manager denied admin action | Roles seeded in V1; enforcement not implemented |
-| FR-03 | auth | ADMIN creates, deactivates, and updates users | AUTH-05 user lifecycle; AUTH-06 inactive account denied immediately | Not implemented |
+| FR-01 | auth | Login/logout; only a password hash persisted | AUTH-01 valid login; AUTH-02 bad password; inspect stored hash | Implemented in source; awaiting verification |
+| FR-02 | auth | ADMIN and MANAGER permissions enforced by API | AUTH-03 unauthenticated request rejected; AUTH-04 manager denied admin action | Implemented in source; awaiting verification |
+| FR-03 | auth | ADMIN creates, deactivates, and updates users | AUTH-05 user lifecycle; AUTH-06 inactive account denied immediately | Implemented in source; awaiting verification |
 | FR-04 | catalog | Unique SKU, name, category, unit, specification, minimum; archive/history; PIECE integral and METRE fractional | CAT-01 validation; CAT-02 archive/history; CAT-03 unit precision | Not implemented |
 | FR-05 | locations | ADMIN defines storage locations | LOC-01 create/list; duplicate name rejected | Not implemented |
 | FR-06 | documents, stock | Receipt draft has no effect; posting adds lines to one location | DOC-01 draft unchanged; DOC-02 posted receipt updates balance | Not implemented |
@@ -22,7 +22,7 @@ This matrix links each preliminary requirement to its module, acceptance evidenc
 | FR-16 | imports | Review text-layer supplier PDF rows before save; reject scanned PDFs | IMPORT-01 review-before-save; IMPORT-02 scanned-PDF error | Optional; not implemented |
 | NFR-01 | catalog, stock, deploy | 1,000 products × 2 locations; p95 <500 ms at 10 concurrent users | PERF-01 deployed load test | Not measured |
 | NFR-02 | documents, stock | Balance equals posted effects; no negative stock; concurrent posting remains consistent | INT-01 reconciliation; CONC-01 simultaneous first receipts; CONC-02 concurrent issues | Not implemented |
-| NFR-03 | auth, all APIs | Auth, role checks, active state, validation, secret protection, OWASP review | AUTH-02…06; SEC-01 negative/input cases; risk review | Not verified |
+| NFR-03 | auth, all APIs | Auth, role checks, active state, validation, secret protection, OWASP review | AUTH-02…06; SEC-01 negative/input cases; risk review | Code added; not verified |
 | NFR-04 | frontend | Ten-line receipt ≤5 min; one-line issue ≤30 sec; mean SUS ≥68 | UX-01/02 timed tasks; UX-03 SUS | Not evaluated |
 | NFR-05 | frontend | Main flows work at 360 px; labels, keyboard access, focus, contrast, clear errors | A11Y-01 keyboard/form review; VIEW-01 360 px review | Not verified |
 | NFR-06 | deploy | Daily backup and one demonstrated restore | OPS-01 backup; OPS-02 restore and compare | Not implemented |

@@ -198,7 +198,9 @@ An adjustment records the signed difference between counted and recorded quantit
 - Access tokens live 15 minutes; refresh tokens are stored hashed in PostgreSQL and can be revoked.
 - ADMIN and MANAGER permissions are checked server-side on every protected operation.
 - Each request checks that the account is active, so deactivation takes effect immediately.
+- Deactivation revokes all of the user's refresh tokens.
 - Login is public. Refresh requires a valid refresh token; other application routes require an authenticated user.
+- On an empty database, an initial ADMIN can be created once from environment-provided username and password; startup never logs or persists the raw password.
 - Secrets come from environment configuration and are not committed.
 
 ## API and errors

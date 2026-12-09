@@ -17,7 +17,7 @@ Stakeholders:
 |---|---|---:|---|
 | FR-01 | Users can log in and log out. Passwords are stored only as hashes. | Must | Valid credentials grant access; invalid credentials do not. The stored value is not the submitted password. |
 | FR-02 | ADMIN and MANAGER roles are enforced server-side. | Must | A manager cannot call an admin-only operation by changing the browser request. Unauthenticated API calls are rejected. |
-| FR-03 | An administrator can create, deactivate, and update users. | Must | Only an active ADMIN can manage accounts. A deactivated user is rejected on the next request. |
+| FR-03 | An administrator can list users, create accounts, change roles, and activate/deactivate users. | Must | Only an active ADMIN can manage accounts. Password hashes are never returned. A deactivated user is rejected on the next request. The last active ADMIN cannot be deactivated or demoted. |
 | FR-04 | Products have a unique SKU, name, category, unit, specification, minimum level, and archived flag. | Must | Duplicate SKU is rejected. Archived products remain in history and cannot be added to new documents. PIECE values are integral; METRE values may be fractional. |
 | FR-05 | Administrators can define storage locations. | Must | Locations can be selected in stock documents; duplicate active names are rejected. |
 | FR-06 | A receipt adds goods to a location only when posted. | Must | Draft creation/editing does not change stock. Posting adds every valid line. |
