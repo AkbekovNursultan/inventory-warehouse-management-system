@@ -1,0 +1,15 @@
+spring:
+  application:
+    name: warehouse-api
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/warehouse}
+    username: ${DB_USERNAME:warehouse}
+    password: ${DB_PASSWORD:warehouse-dev-only}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
+server:
+  port: ${SERVER_PORT:8080}
