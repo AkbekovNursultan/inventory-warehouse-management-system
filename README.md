@@ -4,7 +4,7 @@ A full-stack inventory system for small businesses. The first target is the prop
 
 ## Current milestone
 
-This repository starts with the project foundation: a Spring Boot API, PostgreSQL database, Flyway migration, and a health endpoint. The planned first prototype adds login and roles, a product catalogue, and one stock document flow.
+The repository foundation is in place: a Spring Boot API, PostgreSQL database, Flyway migration, and a health endpoint. The first prototype adds login and roles, a product catalogue, locations, and one stock document flow. The interface language pair is Russian and English.
 
 ## Folder layout
 
@@ -31,4 +31,4 @@ The backend is built with Maven. Run its checks in a Maven environment with `mvn
 
 ## Architecture and scope
 
-See [docs/architecture.md](docs/architecture.md) for the starting design and [docs/traceability.md](docs/traceability.md) for the requirements map. The planned stack is Java 21, Spring Boot 3, PostgreSQL, Flyway, React/TypeScript, and Docker Compose.
+See [docs/requirements.md](docs/requirements.md) for acceptance criteria, [docs/architecture.md](docs/architecture.md) for diagrams and design, [docs/traceability.md](docs/traceability.md) for the requirements map, and [docs/decisions](docs/decisions) for architecture decisions. The planned stack is Java 21, Spring Boot 3, PostgreSQL, Flyway, React/TypeScript, and Docker Compose.
